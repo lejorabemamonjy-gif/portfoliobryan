@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio de Bryan</title>
+    <meta name="description" content="Portfolio de Bryan, étudiant en L2 Informatique à l'ISPM, Madagascar.">
+
+    <!-- Polices : Inter (texte) et JetBrains Mono (petites étiquettes) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Applique le thème enregistré avant l'affichage (évite un flash) -->
+    <script>
+        try {
+            document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+        } catch (e) {
+            document.documentElement.dataset.theme = "dark";
+        }
+    </script>
+</head>
+
+<body>
+
+    <nav class="topnav" aria-label="Navigation principale">
+        <a href="#competences">Compétences</a>
+        <a href="#projets">Projets</a>
+        <a href="#formation">Formation</a>
+        <a href="#qualites">Qualités</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- Menu en points (écrans larges) -->
+    <nav class="dots" aria-label="Sections de la page">
+        <a href="#intro" aria-label="Introduction"><span>Introduction</span></a>
+        <a href="#competences" aria-label="Compétences"><span>Compétences</span></a>
+        <a href="#projets" aria-label="Projets"><span>Projets</span></a>
+        <a href="#formation" aria-label="Formation"><span>Formation</span></a>
+        <a href="#qualites" aria-label="Qualités"><span>Qualités</span></a>
+        <a href="#langues" aria-label="Langues"><span>Langues</span></a>
+        <a href="#centres-interet" aria-label="Centres d'intérêt"><span>Centres d'intérêt</span></a>
+        <a href="#contact" aria-label="Contact"><span>Contact</span></a>
+    </nav>
+
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Changer de thème" title="Changer de thème">
+        <span class="icon-sun">☀</span><span class="icon-moon">☾</span>
+    </button>
+
+    <div class="glow" aria-hidden="true"></div>
+
+    <main class="container">
+
+        <header id="intro" class="hero">
+            <div class="hero-text">
+                <p class="label">PORTFOLIO / 2026</p>
+                <h1>Bryan<br><span class="muted">Rabemamonjy</span></h1>
+                <p class="lead">
+                    Étudiant en L2 Informatique à l'Institut Supérieur Polytechnique de Madagascar.
+                    Je me forme au <span class="accent">développement web</span> et aux
+                    <span class="accent">bases de données</span>, et je partage ce que j'apprends.
+                </p>
+                <p class="status"><span class="dot"></span>En apprentissage continu · Madagascar</p>
+            </div>
+
+            <div class="hero-side">
+                <img class="photo" src="./Bryan.jpg" alt="Photo de Bryan" width="160" height="160">
+
+                <div>
+                    <p class="label">ACTUELLEMENT</p>
+                    <p>Étudiant en L2 Informatique</p>
+                    <p class="muted">ISPM · 2025-2026</p>
+                </div>
+
+                <div>
+                    <p class="label">EN COURS D'APPRENTISSAGE</p>
+                    <ul class="pills">
+                        <li>PHP</li>
+                        <li>Java</li>
+                        <li>JavaScript</li>
+                        <li>Python</li>
+                        <li>Git / GitHub</li>
+                    </ul>
+                </div>
+            </div>
+        </header>
+
+        <section id="competences">
+            <div class="section-head">
+                <h2>Compétences</h2>
+                <p class="label">BASES ACQUISES</p>
+            </div>
+
+            <div class="row">
+                <p class="row-side">Maîtrisées (bases)</p>
+                <div class="row-body">
+                    <ul class="pills">
+                        <li>Langage C</li>
+                        <li>HTML / CSS</li>
+                        <li>SQL / MySQL</li>
+                        <li>PHP (premiers projets)</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row">
+                <p class="row-side">En cours</p>
+                <div class="row-body">
+                    <ul class="pills">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>JavaScript</li>
+                        <li>Git / GitHub</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="projets">
+            <div class="section-head">
+                <h2>Projet</h2>
+                <p class="label">1 PROJET</p>
+            </div>
+
+            <article class="row">
+                <p class="row-side big">L1 · 2025-2026</p>
+                <div class="row-body">
+                    <h3>TBN : réservation de taxi-brousse en ligne</h3>
+                    <p class="muted">Projet de groupe · 7 étudiants · ISPM</p>
+                    <p class="text">
+                        Site web qui permet de réserver un trajet et un siège en ligne, pour éviter les files
+                        d'attente aux guichets. Inscription et connexion, gestion des places, tickets automatiques
+                        et tableau de bord pour les compagnies.
+                    </p>
+                    <ul class="tags">
+                        <li>HTML / CSS</li>
+                        <li>PHP</li>
+                        <li>MySQL</li>
+                        <li>Tailwind</li>
+                    </ul>
+                    <p><a class="link" href="./resume-projet-tbn.pdf">Lire le résumé du projet (PDF) →</a></p>
+                </div>
+            </article>
+            <div class="capture-gallery">
+                <img class="capture" src="images/presentaion.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/accueil.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/choix-de-trajet.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/reservation.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/reservation2.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/paiement.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/reservation-vue-client.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/creation.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/reglage.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/parametre.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/utilisateurs.png" alt="Exemple de l'interface" >
+                <img class="capture" src="images/reset.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/stat.png" alt="Exemple de l'interface">
+                <img class="capture" src="images/reservation-vue-employe.png" alt="Exemple de l'interface">
+            </div>
+        </section>
+
+        <section id="formation">
+            <div class="section-head">
+                <h2>Formation</h2>
+                <p class="label">PARCOURS</p>
+            </div>
+
+            <article class="row">
+                <p class="row-side big">2025 - 2026</p>
+                <div class="row-body">
+                    <h3>Licence 2 en Informatique (En cours)</h3>
+                    <p class="muted">Institut Supérieur Polytechnique de Madagascar (ISPM)</p>
+                </div>
+            </article>
+            <article class="row">
+                <p class="row-side big">2025</p>
+                <div class="row-body">
+                    <h3>Baccalauréat série D</h3>
+                    <p class="muted">Lycée Les Capucines, Ankerana</p>
+                </div>
+            </article>
+            <article class="row">
+                <p class="row-side big">2024</p>
+                <div class="row-body">
+                    <h3>Diplôme d'anglais</h3>
+                    <p class="muted">ECE (English Course For Everybody), Avaradoha</p>
+                </div>
+            </article>
+        </section>
+
+        <section id="qualites">
+            <div class="section-head">
+                <h2>Qualités et points forts</h2>
+            </div>
+            <ul class="plain">
+                <li>Sens des responsabilités <span class="muted">(chef de classe, porte-parole des terminales)</span></li>
+                <li>Débrouillardise et autonomie</li>
+                <li>Esprit logique</li>
+                <li>Discipline et persévérance</li>
+            </ul>
+        </section>
+
+        <section id="langues">
+            <div class="section-head">
+                <h2>Langues</h2>
+            </div>
+            <ul class="plain">
+                <li>Malagasy <span class="muted">· langue maternelle</span></li>
+                <li>Français <span class="muted">· courant</span></li>
+                <li>Anglais <span class="muted">· courant</span></li>
+            </ul>
+        </section>
+
+        <section id="centres-interet">
+            <div class="section-head">
+                <h2>Centres d'intérêt</h2>
+            </div>
+            <ul class="pills">
+                <li>Informatique</li>
+                <li>Échecs</li>
+                <li>Karaté</li>
+                <li>Natation</li>
+            </ul>
+        </section>
+
+        <section id="contact">
+            <div class="section-head">
+                <h2>Contact</h2>
+                <p class="label">ÉCRIVONS-MOI</p>
+            </div>
+            <ul class="plain contact">
+                <li><a class="link" href="tel:+261388700844"><img class="icon" src="images/phone.svg" alt="" width="24" height="24"><span>+261 38 87 008 44</span></a></li>
+                <li><a class="link" href="https://wa.me/261388700844" target="_blank" rel="noopener"><img class="icon" src="images/whatsapp.png" alt="" width="24" height="24"><span>WhatsApp</span></a></li>
+                <li><a class="link" href="sms:+261388700844"><img class="icon" src="images/sms.png" alt="" width="24" height="24"><span>SMS</span></a></li>
+                <li><a class="link" href="mailto:bryanrabemamonjy@gmail.com"><img class="icon" src="images/email.png" alt="" width="24" height="24"><span>bryanrabemamonjy@gmail.com</span></a></li>
+                <li><a class="link" href="https://github.com/lejorabemamonjy-gif" target="_blank" rel="noopener"><img class="icon" src="images/github.png" alt="" width="24" height="24"><span>GitHub</span></a></li>
+                <li><a class="link" href="https://www.linkedin.com/in/bryan-rabemamonjy-8493b8432/" target="_blank" rel="noopener"><img class="icon" src="images/linkedin.png" alt="" width="24" height="24"><span>LinkedIn</span></a></li>
+            </ul>
+        </section>
+
+    </main>
+
+    <footer>&copy; 2026 Bryan</footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

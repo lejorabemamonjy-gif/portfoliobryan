@@ -1,0 +1,541 @@
+/* 1. Couleurs : on les définit une seule fois (variables) */
+/* Thème sombre par défaut (aussi sans JavaScript) */
+:root {
+    --bg: #0b0d12;
+    --surface: #12151c;
+    --text: #f1f3f7;
+    --muted: #8b93a3;
+    --border: #232834;
+    --accent: #2dd4bf;
+    --accent2: #818cf8;
+    --green: #22c55e;
+    --glow: rgba(45, 212, 191, 0.14);
+}
+
+/* Thème clair (activé par le bouton)*/
+:root[data-theme="light"] {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --text: #12141a;
+    --muted: #5f6675;
+    --border: #e3e5ea;
+    --accent: #0d9488;
+    --accent2: #4f46e5;
+    --glow: rgba(79, 70, 229, 0.10);
+}
+ 
+/* 2. Base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem; /* évite que la barre du haut cache les titres */
+}
+
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-weight: 300px;
+    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.4s, color 0.4s;
+}
+
+ul {
+    list-style: none;
+}
+
+a {
+    color: inherit;
+}
+
+/* 3. Barre de navigation en haut */
+.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 10px;
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 1rem 1.5rem;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.topnav a {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    transition: color 0.3s;
+}
+
+.topnav a:hover {
+    color: var(--accent);
+}
+
+/* 4. Conteneur central */
+.container {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+section {
+    padding: 4rem 0;
+}
+
+/* 5. Petits éléments réutilisables */
+.label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.accent {
+    color: var(--text);
+    font-weight: 400;
+    background: linear-gradient(transparent 62%, color-mix(in srgb, var(--accent) 35%, transparent) 62%);
+}
+
+.text {
+    color: var(--muted);
+    max-width: 34rem;
+    margin: 0.75rem 0 1rem;
+}
+
+/* Pastilles arrondies (technologies, compétences) */
+.pills,
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.pills li {
+    padding: 0.25rem 0.85rem;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: border-color 0.3s;
+}
+
+.pills li:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.tags li {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.1rem 0;
+    margin-right: 0.6rem;
+}
+
+/* Liens avec soulignement discret */
+.link {
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 1px;
+    transition: border-color 0.3s, color 0.3s;
+}
+
+.link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* 6. En-tête (hero) en deux colonnes */
+.hero {
+    min-height: calc(100vh - 4rem);
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 4rem;
+    align-items: center;
+    padding: 3rem 0;
+}
+
+.hero h1 .muted {
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero h1 {
+    font-size: clamp(3rem, 8vw, 4.75rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0.5rem 0 1.5rem;
+}
+
+.lead {
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 30rem;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+/* Petit point vert qui pulse */
+.dot {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+.hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.hero-side .label {
+    margin-bottom: 0.4rem;
+}
+
+.photo {
+    width: 9rem;
+    height: 9rem;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--border);
+    padding: 4px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+}
+
+.capture-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+}
+
+.capture {
+    display: block;
+    width: 480px;
+    height: 260px;
+    object-fit: contain;
+
+    padding: 0.1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.9rem;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    transition: transform 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.capture:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+/* 7. Titres de section */
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+main {
+    counter-reset: section;
+}
+
+h2 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    counter-increment: section;
+}
+
+/* Petit numéro devant chaque titre : 01, 02, 03... */
+h2::before {
+    content: "0" counter(section);
+    display: block;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.25rem;
+}
+
+h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+}
+
+/* 8. Lignes : date ou titre à gauche, contenu à droite */
+.row {
+    display: grid;
+    grid-template-columns: 1fr 3fr;
+    gap: 2rem;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    transition: border-color 0.5s;
+}
+
+.row:hover {
+    border-color: var(--border);
+}
+
+.row-side {
+    color: var(--muted);
+    font-size: 0.9rem;
+    transition: color 0.5s;
+}
+
+.row-side.big {
+    font-size: 1.35rem;
+}
+
+.row:hover .row-side {
+    color: var(--accent);
+}
+
+.row h3 {
+    transition: color 0.4s;
+}
+
+.row:hover h3 {
+    color: var(--accent);
+}
+
+.row .pills {
+    margin-top: 0;
+}
+
+/* 9. Listes simples */
+.plain li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+}
+
+.contact li {
+    font-size: 1.1rem;
+}
+
+/* 10. Pied de page */
+footer {
+    text-align: center;
+    padding: 3rem 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+}
+
+/* 11. Téléphone : tout passe sur une seule colonne */
+@media (max-width: 768px) {
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        min-height: auto;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    section {
+        padding: 3rem 0;
+    }
+
+    .capture-gallery {
+        grid-template-columns: 1fr;
+    }
+    
+    .capture {
+        height: 240px;
+    }
+}
+
+
+/* 12. Lueur colorée en arrière-plan (touche personnelle) */
+.glow {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 60rem;
+    height: 34rem;
+    max-width: 100%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at 50% 0%, var(--glow), transparent 70%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* 13. Bouton clair / sombre */
+.theme-toggle {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 20;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.theme-toggle:hover {
+    border-color: var(--accent);
+    transform: rotate(15deg);
+}
+
+:root[data-theme="dark"] .icon-sun,
+:root:not([data-theme]) .icon-sun { display: inline; }
+:root[data-theme="dark"] .icon-moon { display: none; }
+:root[data-theme="light"] .icon-sun { display: none; }
+:root[data-theme="light"] .icon-moon { display: inline; }
+
+/* 14. Menu en points sur le côté (écrans larges) */
+.dots {
+    display: none;
+}
+
+@media (min-width: 1100px) {
+    .topnav {
+        display: none;
+    }
+
+    .dots {
+        position: fixed;
+        left: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9rem;
+    }
+
+    .dots a {
+        position: relative;
+        display: block;
+        width: 0.5rem;
+        height: 1.75rem;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--muted) 35%, transparent);
+        transition: background 0.4s, height 0.4s;
+    }
+
+    .dots a:hover {
+        background: var(--muted);
+    }
+
+    .dots a.active {
+        background: linear-gradient(var(--accent), var(--accent2));
+        height: 2.5rem;
+    }
+
+    /* Le nom de la section apparaît au survol */
+    .dots a span {
+        position: absolute;
+        left: 1.4rem;
+        top: 50%;
+        transform: translateY(-50%);
+        white-space: nowrap;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s;
+    }
+
+    .dots a:hover span {
+        opacity: 1;
+    }
+}
+
+/* 15. Animation d'apparition au défilement */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Respect des personnes qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* 16. Contact avec icônes */
+.contact .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    border-bottom: none;
+}
+
+.icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    object-fit: contain;
+    flex-shrink: 0;
+    opacity: 0.8;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Les icônes sont noires : on les passe en blanc sur le thème sombre */
+:root:not([data-theme="light"]) .icon {
+    filter: invert(1);
+}
+
+.contact .link:hover .icon {
+    opacity: 1;
+    transform: scale(1.15);
+}
